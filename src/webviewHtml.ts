@@ -48,6 +48,7 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
   <script nonce="${nonce}" src="${media("markdownModel.js")}"></script>
   <script nonce="${nonce}" src="${media("imageLayer.js")}"></script>
   <script nonce="${nonce}" src="${media("htmlLayout.js")}"></script>
+  <script nonce="${nonce}" src="${media("historyBridge.js")}"></script>
   <script nonce="${nonce}" src="${media("modeState.js")}"></script>
   <script nonce="${nonce}" src="${media("editor.js")}"></script>
 </body>

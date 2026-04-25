@@ -88,6 +88,12 @@ export class VpressMarkdownEditorProvider implements vscode.CustomTextEditorProv
             await this.context.workspaceState.update(this.getModeStorageKey(document), message.mode);
           }
           break;
+        case "undo":
+          await vscode.commands.executeCommand("undo");
+          break;
+        case "redo":
+          await vscode.commands.executeCommand("redo");
+          break;
       }
     });
   }

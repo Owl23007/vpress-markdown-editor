@@ -7,6 +7,14 @@
       vscode.postMessage(message);
     }
   });
+  const historyBridge = window.VpressHistoryBridge.create({
+    getVditor() {
+      return vditor;
+    },
+    postMessage(message) {
+      vscode.postMessage(message);
+    }
+  });
   let vditor;
   let applyingRemoteUpdate = false;
   let pendingTimer;
@@ -126,6 +134,7 @@
 
     imageLayer.observe(document.getElementById("editor"));
     window.VpressHtmlLayout.observe(document.getElementById("editor"));
+    historyBridge.install();
     observeSerializationBoundaries();
     window.VpressModeState.observe(
       vditor,
@@ -167,6 +176,8 @@
 
     applyingRemoteUpdate = true;
     vditor.setValue(protectedText);
+    historyBridge.disableVditorUndoStack();
+    historyBridge.installToolbarButtons();
     applyingRemoteUpdate = false;
   });
 
