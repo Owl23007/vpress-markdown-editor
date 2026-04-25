@@ -1,0 +1,117 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+}
+
+#editor {
+  width: 100%;
+  height: 100vh;
+}
+
+.vditor {
+  border: 0;
+  --panel-background-color: var(--vscode-editorWidget-background, #252526);
+  --panel-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --toolbar-background-color: var(--vscode-sideBar-background, #252526);
+  --toolbar-icon-color: #e6e6e6;
+  --toolbar-icon-hover-color: #ffffff;
+  --toolbar-height: 34px;
+  --toolbar-divider-margin-top: 7px;
+  --textarea-background-color: var(--vscode-editor-background, #1e1e1e);
+  --textarea-text-color: var(--vscode-editor-foreground, #d4d4d4);
+  --resize-icon-color: var(--toolbar-icon-color);
+  --resize-background-color: var(--toolbar-background-color);
+  --resize-hover-icon-color: var(--vscode-button-foreground, #ffffff);
+  --resize-hover-background-color: var(--vscode-button-background, #0e639c);
+  --heading-border-color: var(--vscode-editorWidget-border, #454545);
+  --blockquote-color: var(--vscode-descriptionForeground, #9d9d9d);
+  --border-color: var(--vscode-editorWidget-border, #454545);
+  --second-color: #777777;
+}
+
+.vditor-toolbar {
+  min-height: 34px;
+  background: #2b2b2b !important;
+  border-bottom: 1px solid #4b4b4b !important;
+  box-sizing: border-box;
+}
+
+.vditor-toolbar__item {
+  height: 34px;
+}
+
+.vditor-toolbar__item .vditor-tooltipped {
+  color: #e6e6e6 !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 4px;
+}
+
+.vditor-toolbar__item .vditor-tooltipped:hover,
+.vditor-toolbar__item .vditor-tooltipped:focus,
+.vditor-toolbar__item--current .vditor-tooltipped {
+  color: #ffffff !important;
+  background: #3f3f46 !important;
+}
+
+.vditor-toolbar__item svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: #e6e6e6 !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.vditor-toolbar__item .vditor-tooltipped:hover svg,
+.vditor-toolbar__item .vditor-tooltipped:focus svg,
+.vditor-toolbar__item--current svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.vditor-toolbar__divider {
+  border-left-color: #666666 !important;
+}
+
+.vditor-reset,
+.vditor-wysiwyg,
+.vditor-ir,
+.vditor-sv {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+
+.vditor-reset h1,
+.vditor-reset h2,
+.vditor-reset h3,
+.vditor-reset h4,
+.vditor-reset h5,
+.vditor-reset h6,
+.vditor-wysiwyg h1,
+.vditor-wysiwyg h2,
+.vditor-wysiwyg h3,
+.vditor-wysiwyg h4,
+.vditor-wysiwyg h5,
+.vditor-wysiwyg h6 {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+}
+
+.vditor-reset code,
+.vditor-wysiwyg code {
+  color: var(--vscode-textPreformat-foreground, #d7ba7d);
+  background: var(--vscode-textCodeBlock-background, rgba(127, 127, 127, 0.15));
+}

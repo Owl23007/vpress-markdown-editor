@@ -1,0 +1,62 @@
+{
+  "name": "vpress-markdown-editor",
+  "displayName": "VPress Markdown Editor",
+  "description": "一个基于 Vditor 的 Markdown 自定义编辑器，适用于 VitePress 项目。| A VitePress-focused Markdown custom editor built on Vditor.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "vpressMarkdown.editor",
+        "displayName": "VPress Markdown Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "VPress Markdown Editor",
+      "properties": {
+        "vpressMarkdown.defaultMode": {
+          "type": "string",
+          "enum": [
+            "wysiwyg",
+            "ir",
+            "sv"
+          ],
+          "default": "wysiwyg",
+          "description": "Default editor mode: WYSIWYG, IR (Instant Rendering), or SV (Split View)."
+        },
+        "vpressMarkdown.largeFileThresholdKb": {
+          "type": "number",
+          "default": 1024,
+          "minimum": 128,
+          "description": "Files larger than this threshold open in split-view mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "vditor": "^3.10.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
