@@ -5,14 +5,17 @@ import { resolveEditorMode } from "./editorMode";
 import { normalizeWebviewResourceLinks, resolveImageUri } from "./resourceLinks";
 import { getWebviewHtml } from "./webviewHtml";
 
+// 实现 vscode 的 CustomTextEditorProvider
 export class VpressMarkdownEditorProvider implements vscode.CustomTextEditorProvider {
   public static register(context: vscode.ExtensionContext): vscode.Disposable {
     const provider = new VpressMarkdownEditorProvider(context);
 
+    // 注册自定义编辑器提供者，指定 viewType 和 provider 实例
     return vscode.window.registerCustomEditorProvider(viewType, provider, {
       webviewOptions: {
-        retainContextWhenHidden: true
-      },
+        // 保持 Webview 的上下文，即使它被隐藏了也不销毁，这样切换回编辑器时状态可以保持不变
+        retainContextWhenHidden: true 
+       },
       supportsMultipleEditorsPerDocument: false
     });
   }

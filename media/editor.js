@@ -125,6 +125,7 @@
     });
 
     imageLayer.observe(document.getElementById("editor"));
+    window.VpressHtmlLayout.observe(document.getElementById("editor"));
     observeSerializationBoundaries();
     window.VpressModeState.observe(
       vditor,
