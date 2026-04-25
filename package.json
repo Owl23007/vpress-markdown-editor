@@ -21,7 +21,7 @@
             "filenamePattern": "*.md"
           }
         ],
-        "priority": "default"
+        "priority": "option"
       }
     ],
     "configuration": {
@@ -42,6 +42,11 @@
           "default": 1024,
           "minimum": 128,
           "description": "Files larger than this threshold open in split-view mode."
+        },
+        "vpressMarkdown.vitePressSafeMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open documents containing VitePress or inline HTML syntax in split-view mode. Disabled by default because HTML source protection keeps IR usable."
         }
       }
     }

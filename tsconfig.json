@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
+    "module": "nodenext",
     "target": "ES2020",
     "lib": [
       "ES2020"
@@ -9,7 +9,11 @@
     "rootDir": "src",
     "sourceMap": true,
     "strict": true,
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
+    "types": [
+      "vscode",
+      "node"
+    ],
     "esModuleInterop": true,
     "skipLibCheck": true
   },

@@ -18,9 +18,9 @@ body {
   border: 0;
   --panel-background-color: var(--vscode-editorWidget-background, #252526);
   --panel-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --toolbar-background-color: var(--vscode-sideBar-background, #252526);
-  --toolbar-icon-color: #e6e6e6;
-  --toolbar-icon-hover-color: #ffffff;
+  --toolbar-background-color: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-sideBar-background, #252526));
+  --toolbar-icon-color: var(--vscode-icon-foreground, var(--vscode-foreground, #c5c5c5));
+  --toolbar-icon-hover-color: var(--vscode-toolbar-hoverForeground, var(--vscode-foreground, #ffffff));
   --toolbar-height: 34px;
   --toolbar-divider-margin-top: 7px;
   --textarea-background-color: var(--vscode-editor-background, #1e1e1e);
@@ -32,13 +32,13 @@ body {
   --heading-border-color: var(--vscode-editorWidget-border, #454545);
   --blockquote-color: var(--vscode-descriptionForeground, #9d9d9d);
   --border-color: var(--vscode-editorWidget-border, #454545);
-  --second-color: #777777;
+  --second-color: var(--vscode-descriptionForeground, #777777);
 }
 
 .vditor-toolbar {
   min-height: 34px;
-  background: #2b2b2b !important;
-  border-bottom: 1px solid #4b4b4b !important;
+  background: var(--toolbar-background-color) !important;
+  border-bottom: 1px solid var(--vscode-editorGroup-border, var(--vscode-editorWidget-border, #454545)) !important;
   box-sizing: border-box;
 }
 
@@ -47,7 +47,7 @@ body {
 }
 
 .vditor-toolbar__item .vditor-tooltipped {
-  color: #e6e6e6 !important;
+  color: var(--toolbar-icon-color) !important;
   opacity: 1 !important;
   display: inline-flex !important;
   align-items: center;
@@ -61,14 +61,14 @@ body {
 .vditor-toolbar__item .vditor-tooltipped:hover,
 .vditor-toolbar__item .vditor-tooltipped:focus,
 .vditor-toolbar__item--current .vditor-tooltipped {
-  color: #ffffff !important;
-  background: #3f3f46 !important;
+  color: var(--toolbar-icon-hover-color) !important;
+  background: var(--vscode-toolbar-hoverBackground, rgba(90, 93, 94, 0.31)) !important;
 }
 
 .vditor-toolbar__item svg {
   width: 16px !important;
   height: 16px !important;
-  color: #e6e6e6 !important;
+  color: var(--toolbar-icon-color) !important;
   fill: currentColor !important;
   stroke: currentColor !important;
   opacity: 1 !important;
@@ -78,13 +78,54 @@ body {
 .vditor-toolbar__item .vditor-tooltipped:hover svg,
 .vditor-toolbar__item .vditor-tooltipped:focus svg,
 .vditor-toolbar__item--current svg {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
+  color: var(--toolbar-icon-hover-color) !important;
+  fill: var(--toolbar-icon-hover-color) !important;
+  stroke: var(--toolbar-icon-hover-color) !important;
+}
+
+.vditor-toolbar .vditor-tooltipped::after {
+  top: 100% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  z-index: 1000000 !important;
+  min-width: max-content;
+  max-width: 240px;
+  margin: 8px 0 0 0 !important;
+  padding: 5px 8px !important;
+  color: var(--vscode-editorHoverWidget-foreground, #ffffff) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  white-space: nowrap !important;
+  background: var(--vscode-editorHoverWidget-background, #252526) !important;
+  border: 1px solid var(--vscode-editorHoverWidget-border, #454545);
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%) !important;
+  content: attr(aria-label) !important;
+}
+
+.vditor-toolbar .vditor-tooltipped::before {
+  top: 100% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  z-index: 1000001 !important;
+  margin: -1px 0 0 -5px !important;
+  color: var(--vscode-editorHoverWidget-background, #252526) !important;
+  border: 5px solid transparent !important;
+  border-bottom-color: var(--vscode-editorHoverWidget-background, #252526) !important;
+}
+
+.vditor-toolbar .vditor-tooltipped:hover::before,
+.vditor-toolbar .vditor-tooltipped:hover::after,
+.vditor-toolbar .vditor-tooltipped:focus::before,
+.vditor-toolbar .vditor-tooltipped:focus::after {
+  display: inline-block !important;
 }
 
 .vditor-toolbar__divider {
-  border-left-color: #666666 !important;
+  border-left-color: var(--vscode-editorGroup-border, var(--vscode-editorWidget-border, #454545)) !important;
 }
 
 .vditor-reset,
@@ -114,4 +155,70 @@ body {
 .vditor-wysiwyg code {
   color: var(--vscode-textPreformat-foreground, #d7ba7d);
   background: var(--vscode-textCodeBlock-background, rgba(127, 127, 127, 0.15));
+}
+
+.vditor-reset table,
+.vditor-wysiwyg table {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background: var(--vscode-editor-background, #1e1e1e);
+  border-color: var(--vscode-editorWidget-border, #454545);
+}
+
+.vditor-reset table th,
+.vditor-wysiwyg table th {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background: var(--vscode-editorWidget-background, #252526);
+  border-color: var(--vscode-editorWidget-border, #454545);
+}
+
+.vditor-reset table td,
+.vditor-wysiwyg table td {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background: var(--vscode-editor-background, #1e1e1e);
+  border-color: var(--vscode-editorWidget-border, #454545);
+}
+
+.vditor-reset table tr:nth-child(2n),
+.vditor-wysiwyg table tr:nth-child(2n),
+.vditor-reset table tr:nth-child(2n) td,
+.vditor-wysiwyg table tr:nth-child(2n) td {
+  background: var(--vscode-list-hoverBackground, rgba(90, 93, 94, 0.16));
+}
+
+.vditor-wysiwyg table th:focus,
+.vditor-wysiwyg table td:focus,
+.vditor-wysiwyg table th.vditor-cell--selected,
+.vditor-wysiwyg table td.vditor-cell--selected {
+  outline: 1px solid var(--vscode-focusBorder, #007fd4);
+  outline-offset: -1px;
+  background: var(--vscode-editor-selectionBackground, rgba(38, 79, 120, 0.45));
+}
+
+.vditor-ir__node[data-type="html-block"] {
+  display: flow-root;
+  contain: layout paint;
+  margin: 1em 0;
+}
+
+.vditor-ir__node[data-type="html-block"] > .vditor-ir__preview {
+  display: flow-root;
+  contain: layout paint;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.vditor-ir__preview {
+  position: static !important;
+  transform: none !important;
+  vertical-align: baseline;
+  line-height: inherit;
+}
+
+.vditor-ir__preview > :first-child {
+  margin-top: 0;
+}
+
+.vditor-ir__preview > :last-child {
+  margin-bottom: 0;
 }
